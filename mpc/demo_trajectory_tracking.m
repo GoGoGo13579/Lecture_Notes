@@ -29,7 +29,7 @@ ref_traj = generate_circular_trajectory(radius, center_x, center_y, ...
 
 %% 初始化车辆状态
 x0 = [ref_traj.x(1); ref_traj.y(1); ref_traj.theta(1)];  % 初始位置稍微偏离参考轨迹
-u0 = [ref_traj.v(1); 0];  % 初始控制输入
+u0 = [ref_traj.v(1); -0];  % 初始控制输入
 
 % 存储变量
 X_hist = zeros(3, sim_steps + 1);
@@ -90,7 +90,7 @@ for k = 1:sim_steps
     % 参考轨迹点（当前时刻）
     ref_index = min(k, length(ref_traj.x));
     x_ref = [ref_traj.x(ref_index); ref_traj.y(ref_index); ref_traj.theta(ref_index)];
-    u_ref = [ref_traj.v(ref_index); 0];
+    u_ref = [ref_traj.v(ref_index); 1];
     
     X_ref_hist(:, k) = x_ref;
     U_ref_hist(:, k) = u_ref;
